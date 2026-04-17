@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مراحل تطور الـ SEO 3D</title>
+    <style>
+        body { 
+            margin: 0; 
+            overflow: hidden; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background-color: #1a1a1a; 
+        }
+        #info {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 12px;
+            pointer-events: none;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            max-width: 380px;
+        }
+        .stage-color { 
+            display: inline-block; 
+            width: 15px; 
+            height: 15px; 
+            margin-left: 10px; 
+            vertical-align: middle; 
+            border-radius: 4px; 
+        }
+        h2 { margin-top: 0; font-size: 20px; color: #4CAF50; border-bottom: 1px solid #444; padding-bottom: 10px;}
+        ul { list-style: none; padding: 0; margin: 0; }
+        li { margin-bottom: 15px; font-size: 14px; line-height: 1.5; }
+        .hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            pointer-events: none;
+        }
+        /* ستايل النافذة المنبثقة للصور */
+        #popup {
+            position: absolute;
+            display: none;
+            background: rgba(20, 20, 20, 0.95);
+            border: 2px solid #4CAF50;
+            border-radius: 10px;
+            padding: 10px;
+            pointer-events: none;
+            z-index: 100;
+            color: white;
+            width: 280px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+            transition: border-color 0.3s ease;
+        }
+        #popup img {
+            max-width: 100%;
+            border-radius: 5px;
+            height: 160px;
+            object-fit: cover;
+            width: 100%;
+        }
+        #popup h3 {
+            margin: 10px 0 5px 0;
+            font-size: 16px;
+        }
+        #popup p {
+            margin: 0;
+            font-size: 13px;
+            color: #ccc;
+        }
+    </style>
+</head>
+<body>
+    <div id="info">
+        <h2>هرم مراحل تطور الـ SEO</h2>
+        <ul>
+            <li><span class="stage-color" style="background: #e91e63;"></span> <b>AI & UX Era:</b> عصر الذكاء الاصطناعي وتجربة المستخدم.</li>
+            <li><span class="stage-color" style="background: #9c27b0;"></span> <b>Mobile & Semantic:</b> البحث الدلالي والموبايل أولاً.</li>
+            <li><span class="stage-color" style="background: #2196f3;"></span> <b>Content Quality:</b> عصر جودة المحتوى (باندا وبطريق).</li>
+            <li><span class="stage-color" style="background: #4caf50;"></span> <b>Google Era:</b> خوارزمية جوجل والاعتماد على الروابط.</li>
+            <li><span class="stage-color" style="background: #ff9800;"></span> <b>Wild West Era:</b> البدايات العشوائية وحشو الكلمات.</li>
+        </ul>
+    </div>
+    
+    <div class="hint">🖱️ شاور بالماوس على أي مرحلة عشان تشوف صورتها! (للف: كليك شمال)</div>
+
+    <div id="popup">
+        <img id="popup-img" src="" alt="Stage Image">
+        <h3 id="popup-title"></h3>
+        <p id="popup-desc"></p>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x1a1a1a);
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.set(15, 12, 22);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        document.body.appendChild(renderer.domElement);
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.maxPolarAngle = Math.PI / 2 + 0.1;
+
+        const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+        scene.add(ambientLight);
+
+        const directionalLight = new THREE.DirectionalLight(0xffffff, 0.8);
+        directionalLight.position.set(20, 30, 20);
+        directionalLight.castShadow = true;
+        directionalLight.shadow.mapSize.width = 2048;
+        directionalLight.shadow.mapSize.height = 2048;
+        scene.add(directionalLight);
+
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        let mouseX = 0, mouseY = 0;
+
+        window.addEventListener('mousemove', (event) => {
+            mouse.x = (event.clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(event.clientY / window.innerHeight) * 2 + 1;
+            mouseX = event.clientX;
+            mouseY = event.clientY;
+        });
+
+        function createTextPlane(text, blockWidth) {
+            const canvas = document.createElement('canvas');
+            const context = canvas.getContext('2d');
+            canvas.width = 1024;
+            canvas.height = 256;
+            
+            context.fillStyle = 'rgba(0,0,0,0)';
+            context.fillRect(0, 0, canvas.width, canvas.height);
+            
+            context.font = 'Bold 85px "Segoe UI", Arial, sans-serif';
+            context.textAlign = 'center';
+            context.textBaseline = 'middle';
+            
+            context.lineWidth = 10;
+            context.strokeStyle = 'rgba(0, 0, 0, 0.8)';
+            context.strokeText(text, canvas.width / 2, canvas.height / 2);
+            
+            context.fillStyle = '#ffffff';
+            context.fillText(text, canvas.width / 2, canvas.height / 2);
+            
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.anisotropy = renderer.capabilities.getMaxAnisotropy();
+            
+            const material = new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false });
+            const planeWidth = Math.min(blockWidth * 0.8, 10);
+            const planeHeight = planeWidth * (256/1024);
+            
+            const mesh = new THREE.Mesh(new THREE.PlaneGeometry(planeWidth, planeHeight), material);
+            mesh.isTextPlane = true;
+            return mesh;
+        }
+
+        const stages = [
+            { 
+                name: "Wild West Era", color: 0xff9800, width: 12, depth: 12, height: 1.5, y: 0.75,
+                hexColor: "#ff9800",
+                imageUrl: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80", 
+                desc: "مرحلة التسعينات: أكواد بدائية وحشو عشوائي للكلمات بدون رقابة." 
+            },
+            { 
+                name: "Google Era", color: 0x4caf50, width: 9.5,  depth: 9.5,  height: 1.5, y: 2.25,
+                hexColor: "#4caf50",
+                imageUrl: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80", 
+                desc: "ظهور جوجل وتقييم المواقع بناءً على شبكة الروابط الخارجية (Backlinks)." 
+            },
+            { 
+                name: "Content Quality", color: 0x2196f3, width: 7,  depth: 7,  height: 1.5, y: 3.75,
+                hexColor: "#2196f3",
+                // رابط الصورة الجديد للمرحلة الثالثة
+                imageUrl: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=400&q=80", 
+                desc: "المحتوى هو الملك. جوجل تعاقب المواقع الوهمية وترفع المحتوى المفيد." 
+            },
+            { 
+                name: "Mobile & Semantic", color: 0x9c27b0, width: 4.8,  depth: 4.8,  height: 1.5, y: 5.25,
+                hexColor: "#9c27b0",
+                imageUrl: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=80", 
+                desc: "سيطرة الموبايل وفهم محركات البحث للسياق ونية الباحث الحقيقية." 
+            },
+            { 
+                name: "AI & UX Era", color: 0xe91e63, width: 3,  depth: 3,  height: 1.5, y: 6.75,
+                hexColor: "#e91e63",
+                imageUrl: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80", 
+                desc: "عصرنا الحالي: الذكاء الاصطناعي وتجربة المستخدم السريعة والموثوقة." 
+            } 
+        ];
+
+        const pyramidGroup = new THREE.Group();
+        
+        stages.forEach((stage) => {
+            const geometry = new THREE.BoxGeometry(stage.width, stage.height, stage.depth);
+            const material = new THREE.MeshStandardMaterial({ color: stage.color, roughness: 0.3, metalness: 0.1 });
+            const block = new THREE.Mesh(geometry, material);
+            
+            block.isStageBlock = true; 
+            block.userData = { 
+                title: stage.name, 
+                desc: stage.desc, 
+                image: stage.imageUrl,
+                borderColor: stage.hexColor
+            };
+            
+            const edges = new THREE.EdgesGeometry(geometry);
+            const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.15 }));
+            block.add(line);
+
+            const offset = 0.01;
+            const planeZ1 = createTextPlane(stage.name, stage.width); planeZ1.position.set(0, 0, stage.depth / 2 + offset); block.add(planeZ1);
+            const planeZ2 = createTextPlane(stage.name, stage.width); planeZ2.position.set(0, 0, -stage.depth / 2 - offset); planeZ2.rotation.y = Math.PI; block.add(planeZ2);
+            const planeX1 = createTextPlane(stage.name, stage.depth); planeX1.position.set(stage.width / 2 + offset, 0, 0); planeX1.rotation.y = Math.PI / 2; block.add(planeX1);
+            const planeX2 = createTextPlane(stage.name, stage.depth); planeX2.position.set(-stage.width / 2 - offset, 0, 0); planeX2.rotation.y = -Math.PI / 2; block.add(planeX2);
+
+            block.position.y = stage.y;
+            block.castShadow = true;
+            block.receiveShadow = true;
+            
+            pyramidGroup.add(block);
+        });
+
+        pyramidGroup.position.y = -3;
+        scene.add(pyramidGroup);
+
+        const planeGeo = new THREE.PlaneGeometry(100, 100);
+        const planeMat = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.8, metalness: 0.2 });
+        const plane = new THREE.Mesh(planeGeo, planeMat);
+        plane.rotation.x = -Math.PI / 2;
+        plane.position.y = -3;
+        plane.receiveShadow = true;
+        scene.add(plane);
+
+        const gridHelper = new THREE.GridHelper(100, 50, 0x444444, 0x333333);
+        gridHelper.position.y = -2.99;
+        scene.add(gridHelper);
+
+        const popup = document.getElementById('popup');
+        const popupImg = document.getElementById('popup-img');
+        const popupTitle = document.getElementById('popup-title');
+        const popupDesc = document.getElementById('popup-desc');
+
+        function animate() {
+            requestAnimationFrame(animate);
+            pyramidGroup.rotation.y += 0.002;
+            controls.update();
+
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects(pyramidGroup.children, false);
+            
+            let hoveredBlock = null;
+            if (intersects.length > 0) {
+                const hit = intersects.find(i => i.object.isStageBlock);
+                if (hit) hoveredBlock = hit.object;
+            }
+
+            if (hoveredBlock) {
+                const data = hoveredBlock.userData;
+                popupImg.src = data.image;
+                popupTitle.innerText = data.title;
+                popupDesc.innerText = data.desc;
+                popup.style.borderColor = data.borderColor;
+                
+                popup.style.display = 'block';
+                popup.style.left = (mouseX + 15) + 'px';
+                popup.style.top = (mouseY + 15) + 'px';
+                document.body.style.cursor = 'pointer';
+            } else {
+                popup.style.display = 'none';
+                document.body.style.cursor = 'default';
+            }
+
+            renderer.render(scene, camera);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+    </script>
+</body>
+</html>
