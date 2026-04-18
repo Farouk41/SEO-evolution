@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مراحل تطور الـ SEO 3D</title>
+    <title>Evolution of SEO 3D</title>
     <style>
         body { 
             margin: 0; 
@@ -14,7 +14,7 @@
         #info {
             position: absolute;
             top: 20px;
-            right: 20px;
+            left: 20px; /* نقلت اللوحة للشمال عشان تناسب الإنجليزي */
             color: white;
             background: rgba(0, 0, 0, 0.8);
             padding: 20px;
@@ -27,7 +27,7 @@
             display: inline-block; 
             width: 15px; 
             height: 15px; 
-            margin-left: 10px; 
+            margin-right: 10px; 
             vertical-align: middle; 
             border-radius: 4px; 
         }
@@ -82,17 +82,17 @@
 </head>
 <body>
     <div id="info">
-        <h2>هرم مراحل تطور الـ SEO</h2>
+        <h2>SEO Evolution Pyramid</h2>
         <ul>
-            <li><span class="stage-color" style="background: #e91e63;"></span> <b>AI & UX Era:</b> عصر الذكاء الاصطناعي وتجربة المستخدم.</li>
-            <li><span class="stage-color" style="background: #9c27b0;"></span> <b>Mobile & Semantic:</b> البحث الدلالي والموبايل أولاً.</li>
-            <li><span class="stage-color" style="background: #2196f3;"></span> <b>Content Quality:</b> عصر جودة المحتوى (باندا وبطريق).</li>
-            <li><span class="stage-color" style="background: #4caf50;"></span> <b>Google Era:</b> خوارزمية جوجل والاعتماد على الروابط.</li>
-            <li><span class="stage-color" style="background: #ff9800;"></span> <b>Wild West Era:</b> البدايات العشوائية وحشو الكلمات.</li>
+            <li><span class="stage-color" style="background: #e91e63;"></span> <b>AI & UX Era:</b> Artificial Intelligence and User Experience focus.</li>
+            <li><span class="stage-color" style="background: #9c27b0;"></span> <b>Mobile & Semantic:</b> Mobile-first indexing and semantic search.</li>
+            <li><span class="stage-color" style="background: #2196f3;"></span> <b>Content Quality:</b> The era of quality content (Panda & Penguin).</li>
+            <li><span class="stage-color" style="background: #4caf50;"></span> <b>Google Era:</b> Google's algorithm and reliance on Backlinks.</li>
+            <li><span class="stage-color" style="background: #ff9800;"></span> <b>Wild West Era:</b> Unregulated beginnings and keyword stuffing.</li>
         </ul>
     </div>
     
-    <div class="hint">🖱️ شاور بالماوس على أي مرحلة عشان تشوف صورتها! (للف: كليك شمال)</div>
+    <div class="hint">🖱️ Hover over any stage to see its image! (Left-click to rotate)</div>
 
     <div id="popup">
         <img id="popup-img" src="" alt="Stage Image">
@@ -179,32 +179,31 @@
                 name: "Wild West Era", color: 0xff9800, width: 12, depth: 12, height: 1.5, y: 0.75,
                 hexColor: "#ff9800",
                 imageUrl: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=400&q=80", 
-                desc: "مرحلة التسعينات: أكواد بدائية وحشو عشوائي للكلمات بدون رقابة." 
+                desc: "1990s: Basic HTML and unregulated keyword stuffing manipulation." 
             },
             { 
                 name: "Google Era", color: 0x4caf50, width: 9.5,  depth: 9.5,  height: 1.5, y: 2.25,
                 hexColor: "#4caf50",
                 imageUrl: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=400&q=80", 
-                desc: "ظهور جوجل وتقييم المواقع بناءً على شبكة الروابط الخارجية (Backlinks)." 
+                desc: "The rise of Google and ranking sites based on external Backlinks." 
             },
             { 
                 name: "Content Quality", color: 0x2196f3, width: 7,  depth: 7,  height: 1.5, y: 3.75,
                 hexColor: "#2196f3",
-                // رابط الصورة الجديد للمرحلة الثالثة
                 imageUrl: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=400&q=80", 
-                desc: "المحتوى هو الملك. جوجل تعاقب المواقع الوهمية وترفع المحتوى المفيد." 
+                desc: "Content is King. Google penalizes spammy sites and rewards useful content." 
             },
             { 
                 name: "Mobile & Semantic", color: 0x9c27b0, width: 4.8,  depth: 4.8,  height: 1.5, y: 5.25,
                 hexColor: "#9c27b0",
                 imageUrl: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?auto=format&fit=crop&w=400&q=80", 
-                desc: "سيطرة الموبايل وفهم محركات البحث للسياق ونية الباحث الحقيقية." 
+                desc: "Mobile dominance and search engines understanding context and true user intent." 
             },
             { 
                 name: "AI & UX Era", color: 0xe91e63, width: 3,  depth: 3,  height: 1.5, y: 6.75,
                 hexColor: "#e91e63",
                 imageUrl: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=400&q=80", 
-                desc: "عصرنا الحالي: الذكاء الاصطناعي وتجربة المستخدم السريعة والموثوقة." 
+                desc: "The current era: AI, fast user experience, and content reliability (E-E-A-T)." 
             } 
         ];
 
