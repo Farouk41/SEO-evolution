@@ -21,7 +21,7 @@ Built from the bottom (oldest) to the top (newest):
 | 🟪 4 | **Mobile & Semantic** | Mobile-first indexing and semantic search |
 | 🟥 5 | **AI & UX Era** | Artificial intelligence and user-experience focus |
 
-## 🎮 How to Use
+## How to Use
 
 - **Left-click + drag:** rotate the pyramid
 - **Scroll:** zoom in and out
@@ -36,7 +36,7 @@ Built from the bottom (oldest) to the top (newest):
 - Layer labels are drawn onto a canvas and mapped as textures onto planes, so they stay crisp and readable.
 - Everything lives in one `index.html`, with no build step and no dependencies to install.
 
-## 🚀 Run It
+## Run It
 
 **Option 1: open directly**
 
@@ -65,11 +65,11 @@ SEO-evolution/
 └── README.md
 ```
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 HTML5 · CSS3 · JavaScript · Three.js (WebGL) · OrbitControls
 
-## 👤 Author
+## Author
 
 **Abdulrahman Farouk**, Machine Learning Engineer Trainee (DEPI · Microsoft ML track)
 [LinkedIn](https://www.linkedin.com/in/abdulrahman-farouk-9b679a367/) · [Portfolio](https://my-portfolio-nine-blond-28.vercel.app/) · [GitHub](https://github.com/Farouk41)
